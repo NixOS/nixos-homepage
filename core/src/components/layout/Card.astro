@@ -42,6 +42,9 @@ const {
 } = Astro.props;
 ---
 
-<Tag class:list={[cardVariants({ variant, padding, rounded }), extraClasses]} {...attributes}>
+<Tag
+  class:list={[cardVariants({ variant, padding, rounded }), extraClasses]}
+  {...attributes}
+>
   <slot />
 </Tag>

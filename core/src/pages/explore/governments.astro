@@ -29,7 +29,9 @@ const { data: governments } = await getEntry('explore', 'governments');
     />
   </PageHeader>
   <Segment variant="white" container class="py-12">
-    <Paragraph size="lg" class="mb-10">{governments.intro}</Paragraph>
+    <Paragraph size="lg" class="mb-10">
+      {governments.intro}
+    </Paragraph>
     <Headline variant="blue" level={2} class="mb-6">
       {governments.benefits.heading}
     </Headline>
@@ -47,16 +49,13 @@ const { data: governments } = await getEntry('explore', 'governments');
       {governments.adopters.heading}
     </Headline>
     {governments.adopters.intro && (
-      <Paragraph variant="white" class="mb-6">{governments.adopters.intro}</Paragraph>
+      <Paragraph variant="white" class="mb-6">
+        {governments.adopters.intro}
+      </Paragraph>
     )}
     <ul class="grid gap-4 md:grid-cols-2">
       {governments.adopters.items.map((adopter) => (
-        <Card
-          tag="li"
-          variant="dark"
-          padding="lg"
-          class="flex flex-col gap-4"
-        >
+        <Card tag="li" variant="dark" padding="lg" class="flex flex-col gap-4">
           <div class="flex items-center gap-4">
             <Icon
               name={adopter.flag}
@@ -67,7 +66,9 @@ const { data: governments } = await getEntry('explore', 'governments');
               <Headline level={3} variant="white">
                 {adopter.name}
               </Headline>
-              <Paragraph variant="white" size="sm">{adopter.meta}</Paragraph>
+              <Paragraph variant="white" size="sm">
+                {adopter.meta}
+              </Paragraph>
             </div>
             {adopter.status && (
               <Tag outline color="primary-white" classList={['self-start']}>
@@ -75,7 +76,9 @@ const { data: governments } = await getEntry('explore', 'governments');
               </Tag>
             )}
           </div>
-          <Paragraph variant="white" class="flex-1">{adopter.text}</Paragraph>
+          <Paragraph variant="white" class="flex-1">
+            {adopter.text}
+          </Paragraph>
           <div class="flex flex-wrap gap-x-6 gap-y-2">
             {adopter.links.map((link) => (
               <Link variant="white" href={link.href}>
@@ -93,9 +96,7 @@ const { data: governments } = await getEntry('explore', 'governments');
       {governments.quotes.heading}
     </Headline>
     {governments.quotes.intro && (
-      <Paragraph class="mb-6">
-        {governments.quotes.intro}
-      </Paragraph>
+      <Paragraph class="mb-6">{governments.quotes.intro}</Paragraph>
     )}
     <div>
       {governments.quotes.items.map((quote) => (

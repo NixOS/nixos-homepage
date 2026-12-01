@@ -52,5 +52,7 @@ const { title, icon, color = 'light', links } = Astro.props;
       </ul>
     )}
   </div>
-  {icon && <Icon name={icon} class={iconVariants({ color })} aria-hidden="true" />}
+  {icon && (
+    <Icon name={icon} class={iconVariants({ color })} aria-hidden="true" />
+  )}
 </Card>
