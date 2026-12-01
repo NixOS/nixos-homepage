@@ -1,0 +1,150 @@
+---
+import Card from '@/components/layout/Card.astro';
+import Divider from '@/components/layout/Divider.astro';
+import PageHeader from '@/components/layout/PageHeader.astro';
+import Button from '@/components/ui/Button.astro';
+import Disclosure from '@/components/ui/Disclosure.astro';
+import Quotation from '@/components/ui/Quotation.astro';
+import Tag from '@/components/ui/Tag.astro';
+import Headline from '@/components/ui/typography/Headline.astro';
+import Paragraph from '@/components/ui/typography/Paragraph.astro';
+import { Icon } from 'astro-icon/components';
+import { getEntry } from 'astro:content';
+
+import Segment from '@/components/layout/Segment.astro';
+import FeatureBox from '@/components/pages/why-nix/FeatureBox.astro';
+import Link from '@/components/util/Link.astro';
+import Layout from '@/layouts/Layout.astro';
+
+const { data: governments } = await getEntry('explore', 'governments');
+---
+
+<Layout title="NixOS for Governments">
+  <PageHeader text="NixOS for Governments" subtext={governments.tagline}>
+    <Button
+      color="white"
+      icon={governments.cta.button.icon}
+      classList={['self-start', 'mt-2']}
+      href={governments.cta.button.href}
+    >
+      {governments.cta.button.label}
+    </Button>
+  </PageHeader>
+  <Segment variant="white" container class="py-12">
+    <Paragraph size="lg" class="mb-10">
+      {governments.intro}
+    </Paragraph>
+    <Headline variant="blue" level={2} class="mb-6">
+      {governments.benefits.heading}
+    </Headline>
+    <div class="grid gap-4 md:grid-cols-3">
+      {governments.benefits.items.map((benefit) => (
+        <FeatureBox title={benefit.title} icon={benefit.icon}>
+          {benefit.text}
+        </FeatureBox>
+      ))}
+    </div>
+  </Segment>
+  <Divider style="slope" mirrorX mirrorY />
+  <Segment variant="blue" container class="py-12">
+    <Headline variant="white" level={2} class="mb-6">
+      {governments.adopters.heading}
+    </Headline>
+    {governments.adopters.intro && (
+      <Paragraph variant="white" class="mb-6">
+        {governments.adopters.intro}
+      </Paragraph>
+    )}
+    <ul class="grid gap-4 md:grid-cols-2">
+      {governments.adopters.items.map((adopter) => (
+        <Card tag="li" variant="dark" padding="lg" class="flex flex-col gap-4">
+          <div class="flex items-center gap-4">
+            <Icon
+              name={adopter.flag}
+              class="h-9 w-12 shrink-0 rounded-sm ring-1 ring-primary-white"
+              aria-hidden="true"
+            />
+            <div class="flex-1">
+              <Headline level={3} variant="white">
+                {adopter.name}
+              </Headline>
+              <Paragraph variant="white" size="sm">
+                {adopter.meta}
+              </Paragraph>
+            </div>
+            {adopter.status && (
+              <Tag outline color="primary-white" classList={['self-start']}>
+                {adopter.status}
+              </Tag>
+            )}
+          </div>
+          <Paragraph variant="white" class="flex-1">
+            {adopter.text}
+          </Paragraph>
+          <div class="flex flex-wrap gap-x-6 gap-y-2">
+            {adopter.links.map((link) => (
+              <Link variant="white" href={link.href}>
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </Card>
+      ))}
+    </ul>
+  </Segment>
+  <Divider style="slope" mirrorX />
+  <Segment variant="white" container class="py-12">
+    <Headline variant="blue" level={2} class="mb-6">
+      {governments.quotes.heading}
+    </Headline>
+    {governments.quotes.intro && (
+      <Paragraph class="mb-6">{governments.quotes.intro}</Paragraph>
+    )}
+    <div>
+      {governments.quotes.items.map((quote) => (
+        <Quotation>
+          <Paragraph>{quote.text}</Paragraph>
+          <Paragraph size="sm" class="text-right italic mt-2">
+            {quote.author}
+          </Paragraph>
+        </Quotation>
+      ))}
+    </div>
+  </Segment>
+  <Segment variant="white" container class="pb-12">
+    <Headline variant="blue" level={2} class="mb-6">
+      {governments.faq.heading}
+    </Headline>
+    <div class="flex flex-col gap-4">
+      {governments.faq.questions.map((item) => (
+        <Disclosure heading={item.question}>
+          <Paragraph>{item.answer}</Paragraph>
+          {item.link && (
+            <div class="mt-2">
+              <Link variant="blue" href={item.link.href}>
+                {item.link.label}
+              </Link>
+            </div>
+          )}
+        </Disclosure>
+      ))}
+    </div>
+  </Segment>
+  <Divider style="slope" mirrorY />
+  <Segment variant="blue" container class="py-12" id="contact">
+    <Headline variant="white" level={2} class="mb-6">
+      {governments.cta.heading}
+    </Headline>
+    <Paragraph variant="white" size="lg" class="mb-6">
+      {governments.cta.text}
+    </Paragraph>
+    <Button
+      color="white"
+      icon={governments.cta.button.icon}
+      classList={['inline-flex']}
+      href={governments.cta.button.href}
+    >
+      {governments.cta.button.label}
+    </Button>
+  </Segment>
+</Layout>

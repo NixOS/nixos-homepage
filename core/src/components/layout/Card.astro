@@ -9,6 +9,7 @@ const cardVariants = cva('w-full', {
       outline: 'border-3 border-secondary-afghani-blue',
     },
     padding: {
+      none: '',
       sm: 'px-4 py-3',
       md: 'p-4',
       lg: 'p-6',
@@ -28,6 +29,7 @@ const cardVariants = cva('w-full', {
 interface Props extends VariantProps<typeof cardVariants> {
   class?: string;
   tag?: string;
+  [attribute: string]: unknown;
 }
 
 const {
@@ -36,9 +38,13 @@ const {
   rounded,
   tag: Tag = 'div',
   class: extraClasses,
+  ...attributes
 } = Astro.props;
 ---
 
-<Tag class:list={[cardVariants({ variant, padding, rounded }), extraClasses]}>
+<Tag
+  class:list={[cardVariants({ variant, padding, rounded }), extraClasses]}
+  {...attributes}
+>
   <slot />
 </Tag>

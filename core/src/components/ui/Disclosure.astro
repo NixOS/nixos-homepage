@@ -1,0 +1,55 @@
+---
+import Card from '@/components/layout/Card.astro';
+import { Icon } from 'astro-icon/components';
+
+type HeadingLevel = 2 | 3 | 4 | 5 | 6;
+
+interface Props {
+  heading: string;
+  headingLevel?: HeadingLevel;
+  open?: boolean;
+  name?: string;
+  class?: string;
+}
+
+const {
+  heading,
+  headingLevel = 3,
+  open = false,
+  name,
+  class: extraClasses,
+} = Astro.props;
+const Heading = `h${headingLevel}`;
+---
+
+<Card
+  tag="details"
+  padding="none"
+  class:list={['group/disclosure', extraClasses]}
+  open={open}
+  name={name}
+>
+  <summary
+    class:list={[
+      'group/summary flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-4',
+      '[&::-webkit-details-marker]:hidden',
+      'focus-visible:outline-secondary-afghani-blue-35 focus-visible:outline-3 focus-visible:outline-offset-2',
+    ]}
+  >
+    <Heading class="font-heading text-nix-blue-dark text-lg leading-snug font-bold">
+      {heading}
+    </Heading>
+    <span
+      class="text-nix-blue-dark group-hover/summary:bg-secondary-afghani-blue-85 flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors motion-reduce:transition-none"
+      aria-hidden="true"
+    >
+      <Icon
+        name="mdi:chevron-down"
+        class="h-6 w-6 transition-transform group-open/disclosure:rotate-180 motion-reduce:transition-none"
+      />
+    </span>
+  </summary>
+  <div class="px-4 pb-4">
+    <slot />
+  </div>
+</Card>

@@ -1,0 +1,122 @@
+tagline: Auditable, reproducible, vendor-neutral infrastructure for public administration.
+
+intro: >
+  Government IT is hard to manage. Many departments, constantly changing
+  requirements and fleets that can grow to thousands of devices make it easy
+  to lose oversight. Over time, the resulting inconsistencies can lead to
+  breaches and malfunctions. NixOS can help solve these challenges.
+
+benefits:
+  heading: Why NixOS for governments?
+  items:
+    - title: Auditability
+      icon: mdi:clipboard
+      text: >
+        As your infrastructure is fully described in code, audits get
+        easier. See what runs on which machine and keep a complete audit
+        trail in version control, instead of collecting information from
+        dozens of sources.
+    - title: Uniform fleets
+      icon: mdi:bricks
+      text: >
+        Share a baseline for common tools and VPN configuration across
+        the whole fleet, and extend it with modules for each department.
+        This keeps the fleet maintainable and prevents configuration
+        drift.
+    - title: Resilience
+      icon: mdi:backup-restore
+      text: >
+        NixOS applies updates atomically: a system is always either
+        fully on the old generation or fully on the new one. If
+        something goes wrong, roll the device back to its previous state
+        and recover fast.
+    - title: Supply-chain transparency
+      icon: mdi:package-variant-closed
+      text: >
+        Inspect the complete dependency tree of any package or of the
+        whole system. Generate software bills of materials, see what a
+        vulnerability affects, and verify what you deploy with largely
+        reproducible builds.
+    - title: Digital sovereignty
+      icon: mdi:shield-lock
+      text: >
+        NixOS is not tied to a single vendor, and its components are
+        open source and interchangeable. Host your own package
+        repositories or swap the Nix implementation to stay in control.
+    - title: Long-term maintainability
+      icon: mdi:calendar-clock
+      text: >
+        Your configuration doubles as living documentation of your
+        infrastructure. New staff can be onboarded quickly, and changing
+        requirements are easy to handle across the whole fleet.
+
+quotes:
+  heading: What representatives say
+  items:
+    - text: >
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla libero ipsum, bibendum et augue sit amet, congue accumsan leo. Duis in risus hendrerit, varius odio at, auctor nisi.
+      author: John Doe
+    - text: >
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla libero ipsum, bibendum et augue sit amet, congue accumsan leo. Duis in risus hendrerit, varius odio at, auctor nisi.
+      author: Jane Doe
+    - text: >
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla libero ipsum, bibendum et augue sit amet, congue accumsan leo. Duis in risus hendrerit, varius odio at, auctor nisi.
+      author: Jay Doe
+
+adopters:
+  heading: Governments already using NixOS
+  items:
+    - name: 'DAWO: Core'
+      meta: Netherlands · Digitaal Autonome Werkomgeving Overheid
+      flag: flag:nl-4x3
+      status: Pilot
+      text: >
+        DAWO (Digitaal Autonome Werkomgeving Overheid) Core is a modular, open-source
+        workplace for public administration with a NixOS-based desktop. In July
+        2026, the state IT providers SSC-ICT, DICTU and DUO-ICT were
+        commissioned to develop a sovereign digital work environment for the
+        Dutch government. Several municipalities are piloting it.
+      links:
+        - label: Press release
+          href: https://www.ssc-ict.nl/actueel/nieuws/2026/8/6/ssc-ict-dictu-en-duo-ict-samen-aan-de-slag-voor-een-soevereine-digitale-werkomgeving
+        - label: Source code
+          href: https://codeberg.org/DAWO/DAWO-Core
+    - name: 'DINUM: Sécurix'
+      meta: France · Interministerial digital directorate
+      flag: flag:fr-4x3
+      status: Alpha
+      text: >
+        In April 2026, DINUM, the French government's digital directorate,
+        announced its move from Windows to Linux workstations. It develops
+        Sécurix, a hardened NixOS distribution built on ANSSI security
+        recommendations, which is currently in alpha.
+      links:
+        - label: Press release
+          href: https://www.numerique.gouv.fr/sinformer/espace-presse/souverainete-numerique-reduction-dependances-extra-europeennes/
+        - label: Source code
+          href: https://github.com/cloud-gouv/securix
+
+faq:
+  heading: Frequently asked questions
+  questions:
+    - question: Lorem ipsum dolor sit amet 1?
+      answer: >
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla libero ipsum, bibendum et augue sit amet, congue accumsan leo.
+    - question: Lorem ipsum dolor sit amet 2?
+      answer: >
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla libero ipsum, bibendum et augue sit amet, congue accumsan leo.
+    - question: Lorem ipsum dolor sit amet 3?
+      answer: >
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla libero ipsum, bibendum et augue sit amet, congue accumsan leo.
+
+cta:
+  heading: Questions? Talk to us!
+  text: >
+    Planning to use NixOS for your government needs and have questions? The
+    NixOS Foundation, the non-profit organization that supports the NixOS
+    project, is happy to help you. Send us an email and we'll get back to you
+    to arrange a call.
+  button:
+    label: Email the Foundation
+    icon: mdi:email-outline
+    href: mailto:foundation@nixos.org?subject=NixOS%20for%20Governments%3A%20Call%20request

@@ -29,7 +29,14 @@ const colorMap = {
     : 'bg-primary-white',
 };
 
-const localClassList = `${colorMap[color]} ${outline ? 'border-1 text-primary-black! py-[0.125rem]' : 'border-0 text-primary-white! py-[0.25rem]'} inline-block w-fit rounded-lg font-bold no-underline! text-sm px-[0.5rem]`;
+const textClass =
+  outline && color !== 'primary-white'
+    ? 'text-primary-black!'
+    : outline
+      ? ''
+      : 'text-primary-white!';
+
+const localClassList = `${colorMap[color]} ${textClass} ${outline ? 'border-1 py-[0.125rem]' : 'border-0 py-[0.25rem]'} inline-block w-fit rounded-lg font-bold no-underline! text-sm px-[0.5rem]`;
 ---
 
 {href ? (
