@@ -1,8 +1,12 @@
+tagline: Auditable, reproducible, vendor-neutral infrastructure for public administration.
+
 intro: >
   Government IT is hard to manage. Many departments, constantly changing
   requirements and fleets that can grow to thousands of devices make it easy
   to lose oversight. Over time, the resulting inconsistencies can lead to
   breaches and malfunctions. NixOS can help solve these challenges.
+
+introCta: Schedule a call
 
 benefits:
   heading: Why NixOS for governments?
@@ -10,48 +14,43 @@ benefits:
     - title: Auditability
       icon: mdi:clipboard
       text: >
-        Because your NixOS infrastructure is fully described in code, oversight
-        and audits become much easier. See what runs on which machine and keep a
-        complete audit trail in a version control system (VCS). There's no need
-        to collect information from dozens of sources for compliance and
-        security reviews.
+        As your infrastructure is fully described in code, audits get
+        easier. See what runs on which machine and keep a complete audit
+        trail in version control, instead of collecting information from
+        dozens of sources.
     - title: Uniform fleets
       icon: mdi:bricks
       text: >
-        Departments have different needs, but they don't need separate setups.
-        Share a baseline for commonly used tools and VPN configuration across
-        the whole fleet, and extend it with modules for each department. This
-        keeps the fleet maintainable and prevents configuration drift.
+        Share a baseline for common tools and VPN configuration across
+        the whole fleet, and extend it with modules for each department.
+        This keeps the fleet maintainable and prevents configuration
+        drift.
     - title: Resilience
       icon: mdi:backup-restore
       text: >
-        A failed system update can disrupt government operations. NixOS applies
-        updates atomically, so a system is always either fully on the old
-        generation or fully on the new one. If something goes wrong, devices can
-        be rolled back to their previous state, which reduces downtime and
-        enables fast recovery.
+        NixOS applies updates atomically: a system is always either
+        fully on the old generation or fully on the new one. If
+        something goes wrong, roll the device back to its previous state
+        and recover fast.
     - title: Supply-chain transparency
       icon: mdi:package-variant-closed
       text: >
-        With NixOS, you can inspect the complete dependency tree of every
-        package, or of the whole system. This makes it easy to generate software
-        bills of materials and to see which parts are affected by a
-        vulnerability. Largely reproducible builds help you verify what you
-        deploy.
+        Inspect the complete dependency tree of any package or of the
+        whole system. Generate software bills of materials, see what a
+        vulnerability affects, and verify what you deploy with largely
+        reproducible builds.
     - title: Digital sovereignty
       icon: mdi:shield-lock
       text: >
-        NixOS is not tied to a single vendor, and all of its components are open
-        source and interchangeable. You can host your own package repositories,
-        or even swap the implementation of Nix itself. This helps you keep full
-        control over your infrastructure, costs and data.
+        NixOS is not tied to a single vendor, and its components are
+        open source and interchangeable. Host your own package
+        repositories or swap the Nix implementation to stay in control.
     - title: Long-term maintainability
       icon: mdi:calendar-clock
       text: >
-        Your configuration drives NixOS, so it doubles as living documentation
-        of your infrastructure. Instead of writing down how each system is set
-        up, the configuration shows it. New staff can be onboarded quickly, and
-        changing requirements are easy to handle across the whole fleet.
+        Your configuration doubles as living documentation of your
+        infrastructure. New staff can be onboarded quickly, and changing
+        requirements are easy to handle across the whole fleet.
 
 quotes:
   heading: What representatives say
@@ -72,6 +71,7 @@ adopters:
     - name: 'DAWO: Core'
       meta: Netherlands · Digitaal Autonome Werkomgeving Overheid
       flag: flag:nl-4x3
+      status: WIP
       text: >
         DAWO (Digitaal Autonome Werkomgeving Overheid) Core is a modular, open-source
         workplace for public administration with a NixOS-based desktop. In July
@@ -86,11 +86,12 @@ adopters:
     - name: 'DINUM: Sécurix'
       meta: France · Interministerial digital directorate
       flag: flag:fr-4x3
+      status: WIP
       text: >
-        DINUM, the French government's digital directorate, has announced its
-        move from Windows to Linux workstations. It develops Sécurix, a hardened
-        NixOS distribution built on ANSSI security recommendations, which is
-        currently in alpha.
+        In April 2026, DINUM, the French government's digital directorate,
+        announced its move from Windows to Linux workstations. It develops
+        Sécurix, a hardened NixOS distribution built on ANSSI security
+        recommendations, which is currently in alpha.
       links:
         - label: Press release
           href: https://www.numerique.gouv.fr/sinformer/espace-presse/souverainete-numerique-reduction-dependances-extra-europeennes/
@@ -98,22 +99,25 @@ adopters:
           href: https://github.com/cloud-gouv/securix
 
 faq:
-  heading: Frequently Asked Questions
-  text: >
-    Lorem Ipsum Dolor
+  heading: Frequently asked questions
   questions:
-    - question: Quesiton 1
-      answer: Answer 1
-    - question: Quesiton 2
-      answer: Answer 2
-    - question: Quesiton 3
-      answer: Answer 3
+    - question: Lorem ipsum dolor sit amet 1?
+      answer: >
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla libero ipsum, bibendum et augue sit amet, congue accumsan leo.
+    - question: Lorem ipsum dolor sit amet 2?
+      answer: >
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla libero ipsum, bibendum et augue sit amet, congue accumsan leo.
+    - question: Lorem ipsum dolor sit amet 3?
+      answer: >
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla libero ipsum, bibendum et augue sit amet, congue accumsan leo.
 
 cta:
   heading: Questions? Talk to us!
   text: >
-    Planning to use NixOS for your government needs and have questions? The NixOS Foundation is happy to
-    help you. Just schedule a call and we reach out to you with further information.
+    Planning to use NixOS for your government needs and have questions? The
+    NixOS Foundation, the non-profit organization that supports the NixOS
+    project, is happy to help you. Just schedule a call and we reach out to you
+    with further information.
   button:
     label: Schedule a call
     icon: mdi:calendar-clock
