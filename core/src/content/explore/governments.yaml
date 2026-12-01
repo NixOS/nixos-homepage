@@ -6,8 +6,6 @@ intro: >
   to lose oversight. Over time, the resulting inconsistencies can lead to
   breaches and malfunctions. NixOS can help solve these challenges.
 
-introCta: Schedule a call
-
 benefits:
   heading: Why NixOS for governments?
   items:
@@ -71,7 +69,7 @@ adopters:
     - name: 'DAWO: Core'
       meta: Netherlands · Digitaal Autonome Werkomgeving Overheid
       flag: flag:nl-4x3
-      status: WIP
+      status: Pilot
       text: >
         DAWO (Digitaal Autonome Werkomgeving Overheid) Core is a modular, open-source
         workplace for public administration with a NixOS-based desktop. In July
@@ -86,7 +84,7 @@ adopters:
     - name: 'DINUM: Sécurix'
       meta: France · Interministerial digital directorate
       flag: flag:fr-4x3
-      status: WIP
+      status: Alpha
       text: >
         In April 2026, DINUM, the French government's digital directorate,
         announced its move from Windows to Linux workstations. It develops
@@ -116,9 +114,9 @@ cta:
   text: >
     Planning to use NixOS for your government needs and have questions? The
     NixOS Foundation, the non-profit organization that supports the NixOS
-    project, is happy to help you. Just schedule a call and we reach out to you
-    with further information.
+    project, is happy to help you. Send us an email and we'll get back to you
+    to arrange a call.
   button:
-    label: Schedule a call
-    icon: mdi:calendar-clock
+    label: Email the Foundation
+    icon: mdi:email-outline
     href: mailto:foundation@nixos.org?subject=NixOS%20for%20Governments%3A%20Call%20request

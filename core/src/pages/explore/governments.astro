@@ -22,11 +22,13 @@ const { data: governments } = await getEntry('explore', 'governments');
 <Layout title="NixOS for Governments">
   <PageHeader text="NixOS for Governments" subtext={governments.tagline}>
     <Button
-      color="nixblue"
-      classList={['inline-flex', 'self-start', 'mt-2']}
-      href="#contact"
-      label={governments.introCta}
-    />
+      color="white"
+      icon={governments.cta.button.icon}
+      classList={['self-start', 'mt-2']}
+      href={governments.cta.button.href}
+    >
+      {governments.cta.button.label}
+    </Button>
   </PageHeader>
   <Segment variant="white" container class="py-12">
     <Paragraph size="lg" class="mb-10">
