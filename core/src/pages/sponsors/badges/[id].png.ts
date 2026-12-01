@@ -5,13 +5,17 @@ import { prepareImages } from '@takumi-rs/helpers';
 import { fromJsx } from '@takumi-rs/helpers/jsx';
 import { createElement as h } from 'react';
 import fs from 'node:fs';
-import path from 'node:path';
 
 import nixosLogoSvg from '@nixos/branding/artifacts/internal/nixos-logo-white-flat-white-regular-vertical-none.svg?raw';
 
-const nixosLogo = `data:image/svg+xml;base64,${Buffer.from(nixosLogoSvg).toString('base64')}`;
-
 type Sponsor = { src: string; alt: string };
+
+const dataUri = (type: string, data: string | Buffer) =>
+  `data:${type};base64,${Buffer.from(data).toString('base64')}`;
+
+const nixosLogo = dataUri('image/svg+xml', nixosLogoSvg);
+const font = fs.readFileSync('public/fonts/route159/Route159-Bold.woff');
+const renderer = new Renderer();
 
 const slug = (alt: string) =>
   alt
@@ -28,24 +32,36 @@ export const getStaticPaths = (async () => {
   }));
 }) satisfies GetStaticPaths;
 
-const font = fs.readFileSync('public/fonts/route159/Route159-Bold.woff');
-const renderer = new Renderer();
+const panel = (style: object, ...children: unknown[]) =>
+  h(
+    'div',
+    {
+      style: {
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        clipPath: 'polygon(60px 0, 100% 0, 100% 100%, 0 100%)',
+        ...style,
+      },
+    },
+    ...(children as []),
+  );
 
 export const GET: APIRoute = async ({ props }) => {
   const { src } = props.item as Sponsor;
-  const type = path.extname(src) === '.svg' ? 'image/svg+xml' : 'image/png';
-  const data = fs.readFileSync(path.join('public', src)).toString('base64');
+  const type = src.endsWith('.svg') ? 'image/svg+xml' : 'image/png';
 
-  const { node, css } = await fromJsx(
+  const { node } = await fromJsx(
     h(
       'div',
       {
         style: {
           display: 'flex',
-          flexDirection: 'row',
           width: '100%',
           height: '100%',
           backgroundColor: '#fff',
+          // rounded badge; the area outside the radius stays transparent
           borderRadius: 40,
           overflow: 'hidden',
         },
@@ -62,52 +78,23 @@ export const GET: APIRoute = async ({ props }) => {
           },
         },
         h('img', {
-          src: `data:${type};base64,${data}`,
+          src: dataUri(type, fs.readFileSync(`public${src}`)),
           style: { width: '100%', height: '100%', objectFit: 'contain' },
         }),
       ),
-      h(
-        'div',
+      panel(
         {
-          style: {
-            display: 'flex',
-            position: 'relative',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 24,
-            width: 150,
-            clipPath: 'polygon(60px 0, 100% 0, 100% 100%, 0 100%)',
-            backgroundColor: '#28395f',
-            fontSize: 36,
-            fontWeight: 900,
-            marginRight: -60,
-          },
+          width: 150,
+          marginRight: -60,
+          backgroundColor: '#28395f',
+          fontSize: 36,
+          fontWeight: 900,
+          color: '#fff',
         },
-        h('span', {
-          style: {
-            color: '#fff',
-            transform: 'rotate(-76deg)',
-          }
-        }, 'SUPPORTS'),
+        h('span', { style: { transform: 'rotate(-76deg)' } }, 'SUPPORTS'),
       ),
-      h(
-        'div',
-        {
-          style: {
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 24,
-            width: 360,
-            clipPath: 'polygon(60px 0, 100% 0, 100% 100%, 0 100%)',
-            backgroundColor: '#4d6fb7',
-            color: '#fff',
-            fontSize: 36,
-            fontWeight: 900,
-          },
-        },
+      panel(
+        { width: 360, backgroundColor: '#4d6fb7' },
         h('img', {
           src: nixosLogo,
           style: { height: 175, objectFit: 'contain' },
@@ -115,12 +102,12 @@ export const GET: APIRoute = async ({ props }) => {
       ),
     ),
   );
+
   const buffer = await renderer.render(node, {
     width: 1200,
     height: 240,
     format: 'png',
     fonts: [font],
-    css,
     images: await prepareImages({ node }),
   });
 
