@@ -1,0 +1,13 @@
+{
+  "contacts": [
+    {
+      "email_address": "infra+matrix@nixos.org",
+      "role": "m.role.admin"
+    },
+    {
+      "email_address": "security+matrix@nixos.org",
+      "role": "m.role.security"
+    }
+  ]
+}
+
