@@ -37,9 +37,10 @@ const upperCaseCategory = category.charAt(0).toUpperCase() + category.slice(1);
 <Layout title={`Blog/${upperCaseCategory}`}>
   <PageHeader text={`Blog / ${upperCaseCategory}`} />
   <Container class="py-8">
-    <BlogList />
+    <BlogList>
     {entries.map(async (post) => {
       return <BlogListEntry post={post} />;
     })}
+    </BlogList>
   </Container>
 </Layout>
