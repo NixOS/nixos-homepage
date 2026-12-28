@@ -168,6 +168,38 @@ const heroKeyframes = [
           padding="sm"
         >
           <div class="flex justify-between items-center">
+            <Headline level={2} variant="blue" class="flex-1" variant="white">
+              NixOS
+            </Headline>
+            <Button
+              href="/download#nixos"
+              color="semidarkblue"
+              size="mini"
+              icon="mdi:download"
+              class="flex-0 md:min-w-max"
+            >
+              <span>
+                Download{' '}
+                <span class="hidden md:inline">NixOS {NIXOS_VERSION}</span>
+              </span>
+            </Button>
+          </div>
+          <Paragraph class="flex-1" variant="white" size="xl" class="font-bold">
+            The Linux Distribution
+          </Paragraph>
+          <Paragraph class="flex-1" variant="white" size="lg">
+            NixOS is a Linux distribution built around the Nix package manager
+            and Nixpkgs. Describe a laptop or a fleet of servers in reversable
+            and repeatable configuration.
+          </Paragraph>
+        </Card>
+        <Card
+          tag="li"
+          class="h-full list-none flex flex-col justify-between"
+          variant="dark"
+          padding="sm"
+        >
+          <div class="flex justify-between items-center">
             <Headline
               level={2}
               variant="blue"
@@ -195,39 +227,6 @@ const heroKeyframes = [
             Nix is a tool that takes a unique approach to package management and
             system configuration. Runs on Linux and macOS, next to the package
             manager you already have.
-          </Paragraph>
-        </Card>
-
-        <Card
-          tag="li"
-          class="h-full list-none flex flex-col justify-between"
-          variant="dark"
-          padding="sm"
-        >
-          <div class="flex justify-between items-center">
-            <Headline level={2} variant="blue" class="flex-1" variant="white">
-              NixOS
-            </Headline>
-            <Button
-              href="/download#nixos"
-              color="semidarkblue"
-              size="mini"
-              icon="mdi:download"
-              class="flex-0 md:min-w-max"
-            >
-              <span>
-                Download{' '}
-                <span class="hidden md:inline">NixOS {NIXOS_VERSION}</span>
-              </span>
-            </Button>
-          </div>
-          <Paragraph class="flex-1" variant="white" size="xl" class="font-bold">
-            The Linux Distribution
-          </Paragraph>
-          <Paragraph class="flex-1" variant="white" size="lg">
-            NixOS is a Linux distribution built around the Nix package manager
-            and Nixpkgs. Describe a laptop or a fleet of servers in reversable
-            and repeatable configuration.
           </Paragraph>
         </Card>
       </div>
