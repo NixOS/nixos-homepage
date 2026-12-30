@@ -117,3 +117,10 @@
     - Remote
     - Amersfoort, Netherlands
   description: TechNative helps teams build and operate NixOS infrastructure on AWS and OpenStack. We develop reusable open source NixOS and Terraform modules and provide platform engineering, migrations, monitoring, security and ongoing operational support.
+- href: https://novavero.ai
+  name: Novavero AI
+  logo: /images/commercial-support-logos/novavero.svg
+  locations:
+    - Remote
+    - Waterloo, Canada
+  description: Contract engineering on Nix for Windows, macOS and Linux, from build infrastructure and binary caches to toolchains. We build nova-nix, an open-source Nix implementation that runs natively on Windows.
