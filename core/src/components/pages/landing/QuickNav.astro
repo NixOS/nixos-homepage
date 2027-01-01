@@ -12,12 +12,12 @@ const groups = [
     icon: 'mdi:magnify',
     links: [
       {
-        name: 'Search Packages',
+        name: 'Find Packages',
         href: 'https://search.nixos.org/packages',
         icon: 'mdi:package-variant-closed',
       },
       {
-        name: 'Search Options',
+        name: 'Find Options',
         href: 'https://search.nixos.org/options',
         icon: 'mdi:tune',
       },
@@ -29,7 +29,7 @@ const groups = [
     icon: 'mdi:account-group',
     links: [
       {
-        name: 'Browse the Wiki',
+        name: 'Read the Wiki',
         href: 'https://wiki.nixos.org/wiki/NixOS_Wiki',
         icon: 'mdi:text-box-multiple',
       },
@@ -115,11 +115,12 @@ const groups = [
                 rel="noopener noreferrer"
                 color="semidarkblue"
                 icon={link.icon}
+                external
                 size="sm"
                 class="h-full w-full gap-3! px-4! text-left"
               >
                 <span class="flex flex-col">
-                  {link.name}
+                  <span>{link.name}</span>
                   {link.description && (
                     <span class="text-sm font-normal">{link.description}</span>
                   )}
