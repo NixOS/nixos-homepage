@@ -101,6 +101,10 @@ const navbarItemActiveStyle = `xl:text-primary-black bg-secondary-afghani-blue-9
           </Link>
         </>
       ))}
+      <span
+        aria-hidden="true"
+        class="hidden xl:block w-0.5 self-stretch my-1.5 rounded-full bg-primary-white/60 header-light:bg-secondary-afghani-blue-45/60"
+      />
       <Link
         class:list={[
           'h-min min-w-24 my-auto py-2.5 px-3.5 flex justify-between flex-row-reverse xl:flex-col gap-1 items-center xl:justify-center xl:text-sm',
@@ -115,7 +119,10 @@ const navbarItemActiveStyle = `xl:text-primary-black bg-secondary-afghani-blue-9
           class="text-primary-white header-light:text-secondary-afghani-blue-45 transition-colors duration-300 motion-reduce:transition-none h-6 w-6 block"
           name="mdi:search"
         />
-        Search
+        <span class="flex items-center gap-1.5">
+          Search
+          <Icon name="mdi:open-in-new" aria-hidden="true" />
+        </span>
       </Link>
     </nav>
   </Container>
