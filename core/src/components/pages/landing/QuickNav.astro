@@ -1,0 +1,141 @@
+---
+import Card from '@/components/layout/Card.astro';
+import Container from '@/components/layout/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import Headline from '@/components/ui/typography/Headline.astro';
+import { Icon } from 'astro-icon/components';
+
+const groups = [
+  {
+    title: 'Search',
+    description: 'Find packages and options via our own search engine',
+    icon: 'mdi:magnify',
+    links: [
+      {
+        name: 'Search Packages',
+        href: 'https://search.nixos.org/packages',
+        icon: 'mdi:package-variant-closed',
+      },
+      {
+        name: 'Search Options',
+        href: 'https://search.nixos.org/options',
+        icon: 'mdi:tune',
+      },
+    ],
+  },
+  {
+    title: 'Community',
+    description: 'Get help, share and seek knowledge',
+    icon: 'mdi:account-group',
+    links: [
+      {
+        name: 'Browse the Wiki',
+        href: 'https://wiki.nixos.org/wiki/NixOS_Wiki',
+        icon: 'mdi:text-box-multiple',
+      },
+      {
+        name: 'Join the Forum',
+        href: 'https://discourse.nixos.org/',
+        icon: 'mdi:forum',
+      },
+    ],
+  },
+  {
+    title: 'Manuals',
+    description:
+      'Official reference documentation for all parts of Nix and NixOS',
+    icon: 'mdi:book-multiple',
+    wide: true,
+    links: [
+      {
+        name: 'Nix Manual',
+        description: 'Package manager and language',
+        href: '/manual/nix/stable',
+        icon: 'mdi:console',
+      },
+      {
+        name: 'Nixpkgs Manual',
+        description: 'Package and maintain software',
+        href: '/manual/nixpkgs/stable',
+        icon: 'mdi:bookshelf',
+      },
+      {
+        name: 'NixOS Manual',
+        description: 'Install, configure and upgrade NixOS',
+        href: '/manual/nixos/stable',
+        icon: 'mdi:book-open-variant',
+      },
+    ],
+  },
+];
+---
+
+<nav
+  aria-labelledby="essentials"
+  class="bg-secondary-afghani-blue-25 pb-5 lg:pb-1"
+>
+  <Container class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-x-8">
+    <Headline
+      tag="h2"
+      level={4}
+      variant="white"
+      id="essentials"
+      class="bg-secondary-afghani-blue-25 -mt-4.5 w-fit rounded-full px-5 py-1.5 max-lg:mb-3 lg:col-span-2"
+    >
+      Essentials
+    </Headline>
+    {groups.map((group) => (
+      <Card
+        variant="dark"
+        padding="md"
+        class={`flex flex-col gap-3 ${group.wide ? 'lg:col-span-2' : ''}`}
+      >
+        <div class="flex flex-wrap items-baseline gap-y-1 gap-x-2.5">
+          <Headline tag="h3" level={5} variant="white">
+            <span class="flex items-center gap-2">
+              <Icon name={group.icon} size={22} aria-hidden="true" />
+              <span class="self-baseline">{group.title}</span>
+            </span>
+          </Headline>
+          <p class="basis-full md:basis-auto text-primary-white text-base">
+            {group.description}
+          </p>
+        </div>
+        <ul
+          class:list={[
+            'grid flex-1 gap-2',
+            group.wide ? 'lg:grid-cols-3' : 'sm:grid-cols-2',
+          ]}
+        >
+          {group.links.map((link) => (
+            <li>
+              <Button
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                color="semidarkblue"
+                icon={link.icon}
+                size="sm"
+                class="h-full w-full gap-3! px-4! text-left"
+              >
+                <span class="flex flex-col">
+                  {link.name}
+                  {link.description && (
+                    <span class="text-sm font-normal">{link.description}</span>
+                  )}
+                </span>
+              </Button>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    ))}
+  </Container>
+  <a
+    href="#features"
+    aria-label="Explore features"
+    class="text-primary-white mx-auto block w-fit"
+  >
+    <Icon name="mdi:chevron-down" size={36} aria-hidden="true" />
+  </a>
+</nav>

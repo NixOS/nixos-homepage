@@ -9,6 +9,7 @@ import { generatePathFromPost } from '../lib/utils';
 
 import Card from '@/components/layout/Card.astro';
 import Segment from '@/components/layout/Segment.astro';
+import QuickNav from '@/components/pages/landing/QuickNav.astro';
 import Headline from '@/components/ui/typography/Headline.astro';
 import Paragraph from '@/components/ui/typography/Paragraph.astro';
 import Link from '@/components/util/Link.astro';
@@ -87,7 +88,10 @@ const heroKeyframes = [
 
 <Layout overlayHeader>
   <style is:inline set:html={heroKeyframes} slot="head"></style>
-  <Segment variant="blue-lambda" class="pt-(--header-h)">
+  <Segment
+    variant="blue-lambda"
+    class="pt-(--header-h) lg:flex lg:min-h-[calc(100svh+1.875rem)] lg:flex-col xl:min-h-[calc(100svh+0.875rem)]"
+  >
     {CurrentBannerContent ? (
       <CurrentBannerContent />
     ) : (
@@ -105,7 +109,7 @@ const heroKeyframes = [
         </a>
       </Banner>
     )}
-    <Container class="grid lg:grid-cols-2 gap-8 py-8 md:py-16">
+    <Container class="grid w-full lg:grid-cols-2 gap-8 py-8 max-md:pb-12 md:py-16 lg:my-auto lg:py-1">
       <div class="flex flex-col justify-evenly">
         <h1 class="sr-only">NixOS - Reproducible, Declarative, Reliable</h1>
         <Headline
@@ -231,8 +235,12 @@ const heroKeyframes = [
         </Card>
       </div>
     </Container>
+    <QuickNav />
   </Segment>
-  <div class="inline-svg-landing-search-top bg-[39%_100%] bg-no-repeat md:bg-bottom">
+  <div
+    id="features"
+    class="inline-svg-landing-search-top scroll-mt-24 bg-[39%_100%] bg-no-repeat md:bg-bottom"
+  >
     <Headline level={2} center variant="blue" class="text-4xl pt-16">
       Features of the Nix ecosystem
     </Headline>
